@@ -94,7 +94,7 @@ class Messenger {
       );
     }
 
-    if (pendingPromiseList === []) {
+    if (pendingPromiseList.length === 0) {
       logger('No more matches to send message to');
       this.stop();
     } else {

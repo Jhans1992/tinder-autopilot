@@ -16,7 +16,10 @@ const defaultOptions = {
 
 const fetchResource = (url, body = false) => {
   return new Promise((resolve, reject) => {
-    const options = defaultOptions;
+    const options = {
+      headers: { ...headers },
+      method: 'GET'
+    };
     if (body) {
       options.headers['content-type'] = 'application/json';
       options.body = JSON.stringify(body);
