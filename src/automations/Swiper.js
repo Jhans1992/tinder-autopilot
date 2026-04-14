@@ -50,9 +50,9 @@ class Swiper {
   };
 
   matchFound = () => {
-    const found = document.querySelectorAll('button[aria-label="Close"]');
+    const found = document.querySelector('button[aria-label="Close"]');
 
-    if (typeof found?.click !== 'function') {
+    if (!found) {
       return false;
     }
 
@@ -79,6 +79,7 @@ class Swiper {
           setTimeout(this.run, generateRandomNumber());
         }
       }, 250);
+      return;
     }
 
     if (this.interactions.closeInstructions()) {

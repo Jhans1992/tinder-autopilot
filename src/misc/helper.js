@@ -22,7 +22,7 @@ const logger = (v) => {
 const waitUntilElementExists = (selector, callback) => {
   const el = document.querySelector(selector);
   if (el) {
-    callback(el);
+    return callback(el);
   }
   setTimeout(() => waitUntilElementExists(selector, callback), 500);
 };
